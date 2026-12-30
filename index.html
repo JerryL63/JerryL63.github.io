@@ -62,8 +62,16 @@ main section + section { border-top: 1px solid var(--line); }
 h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.015em; }
 .prose { max-width: 66ch; }
 .prose p + p { margin-top: 16px; }
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 260px); gap: 28px clamp(24px, 4vw, 56px); align-items: start; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
 .topics { list-style: none; padding: 0; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
 .topics li + li { margin-top: 14px; }
+.paper { max-width: 760px; }
+.paper h3 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; letter-spacing: -.015em; }
+.paper .authors { color: var(--soft); }
+.paper .summary { margin-top: 14px; }
+.paper-links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 12px; font-weight: 600; }
+.paper-links a { padding-block: 8px; }
 .schools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
 h3 { font-size: 20px; line-height: 1.35; margin-bottom: 8px; }
 .schools p, .status { color: var(--soft); font-size: 16px; }
@@ -84,8 +92,10 @@ footer p { max-width: 60ch; margin-top: 12px; color: var(--on-deep-soft); }
   main section { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
+  .bio { grid-template-columns: minmax(0, 1fr); }
+  .photo { max-width: 260px; }
   .schools { grid-template-columns: minmax(0, 1fr); }
-  .top nav { gap: 0 22px; }
+  .top nav { gap: 0 12px; justify-content: space-between; width: 100%; max-width: 360px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { canvas, figcaption, .top nav { display: none; } }
@@ -99,6 +109,7 @@ footer p { max-width: 60ch; margin-top: 12px; color: var(--on-deep-soft); }
     <a class="brand" href="#top">Ruijie Li</a>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
+      <a href="#publications">Papers</a>
       <a href="#research">Research</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -124,10 +135,28 @@ footer p { max-width: 60ch; margin-top: 12px; color: var(--on-deep-soft); }
 <main id="main">
   <section class="band" id="about">
     <h2>About me</h2>
-    <div class="prose">
-      <p>Hi, I'm Ruijie Li, a graduate student at the School of Engineering Science, <strong>University of Chinese Academy of Sciences (UCAS)</strong>. My advisor is <strong>Tianbai Xiao</strong>.</p>
-      <p>I completed my undergraduate degree in Theoretical and Applied Mechanics at the School of Aeronautics and Astronautics, <strong>Sun Yat-sen University</strong>.</p>
+    <div class="bio">
+      <div class="prose">
+        <p>Hi, I'm Ruijie Li, a graduate student at the School of Engineering Science, <strong>University of Chinese Academy of Sciences (UCAS)</strong>. My advisor is <strong>Tianbai Xiao</strong>.</p>
+        <p>I completed my undergraduate degree in Theoretical and Applied Mechanics at the School of Aeronautics and Astronautics, <strong>Sun Yat-sen University</strong>.</p>
+      </div>
+      <img class="photo" src="photo.jpg" width="720" height="900" alt="Ruijie Li, smiling in sunglasses and a brown jacket">
     </div>
+  </section>
+
+  <section class="band" id="publications">
+    <h2>Publications</h2>
+    <article class="paper">
+      <span class="status">Preprint, November 2026, arXiv:2611.12275</span>
+      <h3>SimpFlow: Transferable Pretraining for Fluid Dynamics via Simplified Physics</h3>
+      <p class="authors"><strong>Ruijie Li</strong>, Tianbai Xiao</p>
+      <p class="summary">Neural surrogates for fluid simulation usually need many costly CFD labels. SimpFlow pretrains on inexpensive potential-flow solutions for about 9,000 3D shapes, then fine-tunes on CFD data. It improved on training from scratch in all 24 task and data-budget settings tested, and needed an estimated 35–68% fewer CFD training cases to match the best from-scratch models.</p>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.12275" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a href="https://github.com/JerryL63/SimpFlow" target="_blank" rel="noopener noreferrer">Code</a>
+        <a href="https://huggingface.co/Jerry030305/SimpFlow" target="_blank" rel="noopener noreferrer">Pretrained model</a>
+      </div>
+    </article>
   </section>
 
   <section class="band" id="research">
